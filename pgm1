@@ -1,0 +1,142 @@
+import java.util.*;
+
+class Contact {
+    private String name;
+    private String phone;
+    private String email;
+
+    public Contact(String name, String phone, String email) {
+        this.name = name;
+        this.phone = phone;
+        this.email = email;
+    }
+
+    public String getName() { return name; }
+    public String getPhone() { return phone; }
+    public String getEmail() { return email; }
+
+    public void setPhone(String phone) { this.phone = phone; }
+    public void setEmail(String email) { this.email = email; }
+
+    @Override
+    public String toString() {
+        return "Name: " + name + ", Phone: " + phone + ", Email: " + email;
+    }
+}
+
+public class Main {   
+    private static ArrayList<Contact> contacts = new ArrayList<>();
+    private static Scanner sc = new Scanner(System.in);
+
+    private static boolean isDuplicate(String name, String phone) {
+        for (int i = 0; i < contacts.size(); i++) {
+            Contact c = contacts.get(i);
+            if (c.getName().equalsIgnoreCase(name) || c.getPhone().equals(phone)) {
+                return true;
+            }
+        }
+        return false;
+    }
+
+    private static void addContact() {
+        System.out.print("Enter name: ");
+        String name = sc.nextLine();
+        System.out.print("Enter phone: ");
+        String phone = sc.nextLine();
+        System.out.print("Enter email: ");
+        String email = sc.nextLine();
+
+        if (isDuplicate(name, phone)) {
+            System.out.println(" Contact already exists with same name or phone.");
+        } else {
+            contacts.add(new Contact(name, phone, email));
+            System.out.println(" Contact added!");
+        }
+    }
+
+    private static void viewContacts() {
+        if (contacts.isEmpty()) {
+            System.out.println("No contacts found.");
+        } else {
+            for (int i = 0; i < contacts.size(); i++) {
+                System.out.println(contacts.get(i));
+            }
+        }
+    }
+
+    private static void updateContact() {
+        System.out.print("Enter name to update: ");
+        String name = sc.nextLine();
+
+        for (int i = 0; i < contacts.size(); i++) {
+            Contact c = contacts.get(i);
+            if (c.getName().equalsIgnoreCase(name)) {
+                System.out.print("Enter new phone: ");
+                c.setPhone(sc.nextLine());
+                System.out.print("Enter new email: ");
+                c.setEmail(sc.nextLine());
+                System.out.println(" Contact updated!");
+                return;
+            }
+        }
+        System.out.println(" Contact not found.");
+    }
+
+    private static void deleteContact() {
+        System.out.print("Enter name to delete: ");
+        String name = sc.nextLine();
+
+        for (int i = 0; i < contacts.size(); i++) {
+            Contact c = contacts.get(i);
+            if (c.getName().equalsIgnoreCase(name)) {
+                contacts.remove(i);
+                System.out.println(" Contact deleted!");
+                return;
+            }
+        }
+        System.out.println(" Contact not found.");
+    }
+
+    private static void searchContact() {
+        System.out.print("Enter keyword: ");
+        String keyword = sc.nextLine().toLowerCase();
+
+        boolean found = false;
+        for (int i = 0; i < contacts.size(); i++) {
+            Contact c = contacts.get(i);
+            if (c.getName().toLowerCase().contains(keyword) ||
+                c.getPhone().contains(keyword) ||
+                c.getEmail().toLowerCase().contains(keyword)) {
+                System.out.println(c);
+                found = true;
+            }
+        }
+        if (!found) {
+            System.out.println(" No match found.");
+        }
+    }
+
+    public static void main(String[] args) {
+        while (true) {
+            System.out.println("\n--- Contact Manager ---");
+            System.out.println("1. Add Contact");
+            System.out.println("2. View All Contacts");
+            System.out.println("3. Update Contact");
+            System.out.println("4. Delete Contact");
+            System.out.println("5. Search Contact");
+            System.out.println("6. Exit");
+            System.out.print("Choose: ");
+            int choice = Integer.parseInt(sc.nextLine());
+
+            switch (choice) {
+                case 1: addContact(); break;
+                case 2: viewContacts(); break;
+                case 3: updateContact(); break;
+                case 4: deleteContact(); break;
+                case 5: searchContact(); break;
+                case 6: System.out.println("bye!"); return;
+                default: System.out.println("Invalid choice.");
+            }
+        }
+    }
+}
